@@ -1,0 +1,18 @@
+Program
+  Unhandled AST Node Type: 28
+  FunctionDeclaration: factorial
+    Param: n
+    BlockStatement
+      Unhandled AST Node Type: 11
+      Unhandled AST Node Type: 14
+  VariableDeclaration: result
+    CallExpression
+      Identifier: factorial
+        Literal (number): 5.000000
+  ExpressionStatement
+    Literal (string): ""Factorial is:""
+  ExpressionStatement
+    Identifier: result
+  VariableDeclaration: i
+    Literal (number): 0.000000
+  Unhandled AST Node Type: 12

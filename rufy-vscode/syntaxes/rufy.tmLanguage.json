@@ -1,0 +1,195 @@
+{
+    "name": "Rufy",
+    "scopeName": "source.rufy",
+    "fileTypes": [
+        "rufy"
+    ],
+    "patterns": [
+        {
+            "include": "#comments"
+        },
+        {
+            "include": "#strings"
+        },
+        {
+            "include": "#numbers"
+        },
+        {
+            "include": "#keywords"
+        },
+        {
+            "include": "#declarations"
+        },
+        {
+            "include": "#imports"
+        },
+        {
+            "include": "#booleansNullSelf"
+        },
+        {
+            "include": "#operators"
+        },
+        {
+            "include": "#functions"
+        },
+        {
+            "include": "#variables"
+        },
+        {
+            "include": "#members"
+        },
+        {
+            "include": "#types"
+        }
+    ],
+    "repository": {
+        "comments": {
+            "name": "comment.line.double-slash.rufy",
+            "match": "//.*$"
+        },
+        "strings": {
+            "name": "string.quoted.double.rufy",
+            "begin": "\"",
+            "end": "\"",
+            "patterns": [
+                {
+                    "name": "constant.character.escape.rufy",
+                    "match": "\\\\."
+                }
+            ]
+        },
+        "numbers": {
+            "name": "constant.numeric.rufy",
+            "match": "\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b"
+        },
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.rufy",
+                    "match": "\\b(?:if|else|while|for|in|switch|case|default|break|continue|return|yield|match)\\b"
+                }
+            ]
+        },
+        "declarations": {
+            "patterns": [
+                {
+                    "name": "storage.type.function.rufy",
+                    "match": "\\bfn\\b"
+                },
+                {
+                    "name": "storage.type.class.rufy",
+                    "match": "\\bclass\\b"
+                },
+                {
+                    "name": "storage.type.enum.rufy",
+                    "match": "\\benum\\b"
+                },
+                {
+                    "name": "storage.modifier.rufy",
+                    "match": "\\b(?:let|const|pub)\\b"
+                }
+            ]
+        },
+        "imports": {
+            "patterns": [
+                {
+                    "name": "keyword.control.import.rufy",
+                    "match": "\\bimport\\b"
+                },
+                {
+                    "name": "keyword.control.export.rufy",
+                    "match": "\\bexport\\b"
+                },
+                {
+                    "name": "keyword.control.from.rufy",
+                    "match": "\\bfrom\\b"
+                },
+                {
+                    "name": "keyword.control.as.rufy",
+                    "match": "\\bas\\b"
+                }
+            ]
+        },
+        "booleansNullSelf": {
+            "patterns": [
+                {
+                    "name": "constant.language.boolean.rufy",
+                    "match": "\\b(?:true|false)\\b"
+                },
+                {
+                    "name": "constant.language.null.rufy",
+                    "match": "\\b(?:null|none)\\b"
+                },
+                {
+                    "name": "variable.language.self.rufy",
+                    "match": "\\bself\\b"
+                }
+            ]
+        },
+        "operators": {
+            "name": "keyword.operator.rufy",
+            "match": "(\\*\\*|->|\\?\\?|==|!=|<=|>=|&&|\\|\\||<<|>>|\\+=|-=|\\*=|/=|%=|[+\\-*/%<>=!&|^~])"
+        },
+        "functions": {
+            "patterns": [
+                {
+                    "name": "meta.function.rufy",
+                    "begin": "\\bfn\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\(",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "entity.name.function"
+                        }
+                    },
+                    "end": "\\)",
+                    "patterns": [
+                        {
+                            "name": "variable.parameter.rufy",
+                            "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+                        },
+                        {
+                            "match": ",",
+                            "name": "punctuation.separator.parameter.rufy"
+                        }
+                    ]
+                },
+                {
+                    "name": "entity.name.function.call.rufy",
+                    "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()"
+                }
+            ]
+        },
+        "variables": {
+            "patterns": [
+                {
+                    "name": "variable.other.definition.rufy",
+                    "match": "\\b(?:let|const|pub)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+                    "captures": {
+                        "1": {
+                            "name": "variable.other.definition"
+                        }
+                    }
+                },
+                {
+                    "name": "variable.other.rufy",
+                    "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+                }
+            ]
+        },
+        "members": {
+            "patterns": [
+                {
+                    "name": "variable.other.property.rufy",
+                    "match": "(?<=\\.)[A-Za-z_][A-Za-z0-9_]*"
+                }
+            ]
+        },
+        "types": {
+            "patterns": [
+                {
+                    "name": "entity.name.type.class.rufy",
+                    "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+                }
+            ]
+        }
+    }
+}

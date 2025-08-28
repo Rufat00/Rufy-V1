@@ -1,0 +1,89 @@
+// Import from a module
+import { log as print, sleep } from "core/stdlib" as optional;
+
+// Variable declarations and arithmetic
+var x = 10;
+var y = 3.14;
+var name = "RufyLang";
+var isReady = true;
+var data = null;
+
+// Functions and expressions
+fn add(a, b) {
+    return a + b;
+}
+
+fn compute(input) {
+    if (input > 100) {
+        return input * 2;
+    } else if (input == 100) {
+        return input;
+    } else {
+        return input - 1;
+    }
+}
+
+// Classes and constructors
+class Animal {
+    constructor(name) {
+        this.name = name;
+    }
+
+    speak() {
+        log(this.name + " makes a sound.");
+    }
+}
+
+class Dog extends Animal {
+    constructor(name) {
+        super(name);
+    }
+
+    speak() {
+        log(this.name + " barks!");
+    }
+}
+
+// Logical, bitwise, comparison
+var result = x > 5 && y < 4 || x == 10;
+var flags = (x & 3) | (y >> 1);
+
+// Nullish coalescing and ternary
+var fallback = data ?? "default";
+var status = isReady ? "Ready" : "Not ready";
+
+// Switch-case
+switch (x) {
+    case 1:
+        log("x is one");
+        break;
+    case 10:
+        log("x is ten");
+        break;
+    default:
+        log("x is something else");
+}
+
+// Looping
+for (var i = 0; i < 5; i = i + 1) {
+    log("i = " + i);
+}
+
+while (x > 0) {
+    x = x - 1;
+    if (x == 2) continue;
+    log("x now: " + x);
+}
+
+// Try/catch/finally
+try {
+    riskyOperation();
+} catch (err) {
+    log("Caught error: " + err);
+} finally {
+    log("Cleanup done");
+}
+
+// Exporting values
+export compute;
+export Dog;

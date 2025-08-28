@@ -1,0 +1,8 @@
+let helper_var = "ok ok ";
+let b = 8;
+
+fn add(a){
+    return a + b;
+}
+
+export add;

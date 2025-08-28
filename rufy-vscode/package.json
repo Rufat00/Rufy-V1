@@ -1,0 +1,39 @@
+{
+    "name": "rufy",
+    "displayName": "Rufy Language Support",
+    "description": "Syntax highlighting and basic language support for the Rufy programming language.",
+    "version": "0.0.1",
+    "publisher": "Rufat",
+    "engines": {
+        "vscode": "^1.75.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Rufat00/rufy-vscode"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "rufy",
+                "aliases": [
+                    "Rufy",
+                    "rufy"
+                ],
+                "extensions": [
+                    ".rufy"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "rufy",
+                "scopeName": "source.rufy",
+                "path": "./syntaxes/rufy.tmLanguage.json"
+            }
+        ]
+    }
+}
